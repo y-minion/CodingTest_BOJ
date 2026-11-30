@@ -34,19 +34,11 @@ public class Main {
 
     public static void sol(int[] arr, int num){
         ArrayList<Integer> arrayList = new ArrayList<>();
-        for(int n : arr){
-            if(n<num) arrayList.add(n);
-        }
-
         StringBuilder sb = new StringBuilder();
-        for (int j = 0; j < arrayList.size(); j++) {
-            if(j != arrayList.size() - 1){
-                sb.append(arrayList.get(j)).append(" ");
-            }else{
-                sb.append(arrayList.get(j));
-            }
 
-
+        for(int n : arr){
+            if(n<num) sb.append(n).append(" ");
+            
         }
 
         System.out.println(sb);
