@@ -23,6 +23,9 @@ public class Main {
 
         sol(-1, 0, 0);
 
+        /*
+        --> 오름차순 직접 구현
+        ==> Collection의 sort 메서드 사용 가능
         //오름차순 정렬
         // 0. [준비] 새로운 sortList 추가.
         // 1. resList 순회하면서
@@ -52,8 +55,11 @@ public class Main {
             }
 
         }
+        */
 
-        for (Integer integer : sortList) {
+        Collections.sort(resList);
+
+        for (Integer integer : resList) {
             System.out.println(integer);
 
         }
