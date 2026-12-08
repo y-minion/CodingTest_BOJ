@@ -28,14 +28,15 @@ public class Main {
         for (int j = 0; j < n; j++) {
             int curNum = nums[j];
             dic[curNum] = 0; // 중복 카운팅 제거
-            
+
             int minusNum = x - curNum;
-            if (minusNum < 0 || 100000 < minusNum ) {
+            if (minusNum < 0 || dic.length - 1 < minusNum) {
+
                 continue;
             }
 
 
-            if (dic[x - curNum] == 1) {
+            if (dic[minusNum] == 1) {
                 cnt++;
 
             }
