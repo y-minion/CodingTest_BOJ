@@ -13,7 +13,7 @@ public class Main {
 
     // 자료구조는 기존의 리스트 구조에서 반복해서 제거된 후 제거된 위치부터 다시 제거되야 하므로 LinkedList로 선정.
     // 제거된 자리를 기억해야한다...
-    // 링크드 리스트는 단방향인데 요세푸스 문제는 반복되는 구조가 필요하다.
+    // 링크드 리스트는 순회하지 않는 자료구조인데 요세푸스 문제는 반복되는 구조가 필요하다.
     //  -> 반복되도록 만드는 장치 필요 : 카운트(cnt)변수 필요... 매 루프마다 초기화
     //  cnt가 K가 되면 kill실행.
     // 죽이면 cnt 초기화되고 다시 k가 될때까지 루프실행. --> N번 반복
@@ -45,6 +45,7 @@ public class Main {
         sb.append("<");
 
 
+        int tmp = -1;
         // 리스트가 빌때까지 반복
         while (!list.isEmpty()) {
             // K번 이동
@@ -54,17 +55,13 @@ public class Main {
                     it = list.listIterator();
 
                 }
-                it.next();
+                tmp = it.next();
             }
 
 
             //K번 이동 후 현재 focus된 노드 삭제
 
-            //커서가 제일 앞인 경우...
-            if(!it.hasPrevious()){
-                it = list.listIterator(list.size());
-            }
-            al.add(it.previous());
+            al.add(tmp);
             it.remove();
 
         }
@@ -80,7 +77,7 @@ public class Main {
         sb.append(">");
 
         System.out.println(sb);
-        
+
 
 
 
